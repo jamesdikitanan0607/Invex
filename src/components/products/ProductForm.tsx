@@ -13,7 +13,7 @@ export function ProductForm({ categories, product, onSubmit, onCancel }: Product
   const [formData, setFormData] = useState({
     name: product?.name || '',
     description: product?.description || '',
-    price: product?.price || 0,
+    price: product?.price?.toString() || '',
     categoryID: product?.categoryID || (categories[0]?.categoryID || 0),
   });
 
@@ -30,7 +30,8 @@ export function ProductForm({ categories, product, onSubmit, onCancel }: Product
       newErrors.description = 'Description is required';
     }
 
-    if (formData.price <= 0) {
+    const priceValue = parseFloat(formData.price);
+    if (isNaN(priceValue) || priceValue <= 0) {
       newErrors.price = 'Price must be greater than 0';
     }
 
@@ -45,7 +46,10 @@ export function ProductForm({ categories, product, onSubmit, onCancel }: Product
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
-      onSubmit(formData);
+      onSubmit({
+        ...formData,
+        price: parseFloat(formData.price)
+      });
     }
   };
 
@@ -114,12 +118,16 @@ export function ProductForm({ categories, product, onSubmit, onCancel }: Product
                 $
               </span>
               <input
-                type="number"
+                type="text"
                 id="price"
-                step="0.01"
-                min="0"
+                inputMode="decimal"
                 value={formData.price}
-                onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (/^\d*\.?\d*$/.test(val)) {
+                    setFormData({ ...formData, price: val });
+                  }
+                }}
                 className={`w-full pl-8 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.price ? 'border-red-500' : 'border-gray-300'
                   }`}
                 placeholder="0.00"
