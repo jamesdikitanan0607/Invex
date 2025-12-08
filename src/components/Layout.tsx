@@ -1,4 +1,5 @@
-import { Menu, X, LayoutDashboard, Package, FolderTree, Truck, ShoppingCart, Archive, BarChart3, Settings, LogOut } from 'lucide-react';
+import { Menu, X, LayoutDashboard, Package, FolderTree, Truck, ShoppingCart, Archive, BarChart3, LogOut } from 'lucide-react';
+
 import { useState } from 'react';
 import { View } from '../types';
 import { useAuth } from './AuthProvider';
@@ -68,10 +69,7 @@ export function Layout({ children, currentView, onNavigate }: LayoutProps) {
 
           {/* Settings & Sign Out */}
           <div className="p-4 border-t border-gray-200 space-y-2">
-            <button className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
-              <Settings className="w-5 h-5 flex-shrink-0" />
-              {sidebarOpen && <span>Settings</span>}
-            </button>
+
             <button
               onClick={() => signOut()}
               className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
