@@ -33,18 +33,39 @@ export function Layout({ children, currentView, onNavigate }: LayoutProps) {
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="h-16 flex items-center justify-between px-6 border-b border-gray-200">
-            {sidebarOpen && <span className="text-blue-600 font-bold text-xl">Invex</span>}
+          <div className="h-16 flex items-center justify-between px-6 border-b border-gray-200 relative">
+            <div className={`flex items-center gap-2 overflow-hidden whitespace-nowrap transition-all duration-300 ${sidebarOpen ? 'w-full' : 'w-full justify-center'}`}>
+              {sidebarOpen ? (
+                <span className="text-blue-600 font-bold text-xl">Invex</span>
+              ) : (
+                <img
+                  src="/images/invex.png"
+                  alt="Invex"
+                  className="h-10 w-auto object-contain"
+                />
+              )}
+            </div>
+
+            {/* Desktop Hamburger - Attached to sidebar */}
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors md:hidden"
+              className={`absolute -right-3 top-1/2 -translate-y-1/2 bg-white border border-gray-200 rounded-full p-1.5 shadow-sm hover:bg-gray-50 transition-all z-50 hidden md:flex items-center justify-center ${!sidebarOpen ? 'rotate-180' : ''
+                }`}
             >
-              {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <Menu className="w-3 h-3 text-gray-600" />
+            </button>
+
+            {/* Mobile Close Button */}
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors md:hidden ml-auto"
+            >
+              <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 px-4 py-6 overflow-y-auto">
+          <nav className="flex-1 px-4 py-6 overflow-y-auto overflow-x-hidden">
             <ul className="space-y-2">
               {navigation.map((item) => {
                 const Icon = item.icon;
@@ -57,9 +78,12 @@ export function Layout({ children, currentView, onNavigate }: LayoutProps) {
                         ? 'bg-blue-50 text-blue-600'
                         : 'text-gray-700 hover:bg-gray-100'
                         }`}
+                      title={!sidebarOpen ? item.name : undefined}
                     >
                       <Icon className="w-5 h-5 flex-shrink-0" />
-                      {sidebarOpen && <span>{item.name}</span>}
+                      <span className={`transition-opacity duration-200 ${sidebarOpen ? 'opacity-100' : 'opacity-0 w-0 hidden'}`}>
+                        {item.name}
+                      </span>
                     </button>
                   </li>
                 );
@@ -73,9 +97,12 @@ export function Layout({ children, currentView, onNavigate }: LayoutProps) {
             <button
               onClick={() => signOut()}
               className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+              title={!sidebarOpen ? "Sign Out" : undefined}
             >
               <LogOut className="w-5 h-5 flex-shrink-0" />
-              {sidebarOpen && <span>Sign Out</span>}
+              <span className={`transition-opacity duration-200 ${sidebarOpen ? 'opacity-100' : 'opacity-0 w-0 hidden'}`}>
+                Sign Out
+              </span>
             </button>
           </div>
         </div>
@@ -90,17 +117,11 @@ export function Layout({ children, currentView, onNavigate }: LayoutProps) {
         <header className="h-16 bg-white shadow-sm border-b border-gray-200 flex items-center justify-between px-6">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors hidden md:block"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-2 rounded-lg hover:bg-gray-100 transition-colors md:hidden"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 ml-auto">
             <div className="text-right hidden sm:block">
               <div className="text-gray-900 font-medium">user</div>
               <div className="text-gray-500 text-sm">{user?.email}</div>
