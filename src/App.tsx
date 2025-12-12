@@ -8,8 +8,7 @@ import { CategoryList } from './components/categories/CategoryList';
 import { CategoryForm } from './components/categories/CategoryForm';
 import { SupplierList } from './components/suppliers/SupplierList';
 import { SupplierForm } from './components/suppliers/SupplierForm';
-import { OrderList } from './components/orders/OrderList';
-import { OrderForm } from './components/orders/OrderForm';
+
 import { InventoryList } from './components/inventory/InventoryList';
 import { InventoryForm } from './components/inventory/InventoryForm';
 import { StockManagement } from './components/stock/StockManagement';
@@ -18,7 +17,7 @@ import { Auth } from './components/Auth';
 import { productService } from './services/productService';
 import { categoryService } from './services/categoryService';
 import { supplierService } from './services/supplierService';
-import { orderService } from './services/orderService';
+
 import { inventoryService } from './services/inventoryService';
 import { supabase } from './lib/supabase';
 import {
@@ -26,7 +25,7 @@ import {
   Product,
   Category,
   Supplier,
-  Order,
+
   InventoryItem
 } from './types';
 
@@ -53,7 +52,7 @@ function AppContent() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
-  const [orders, setOrders] = useState<Order[]>([]);
+
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
 
   // Fetch all data
@@ -62,18 +61,17 @@ function AppContent() {
     if (products.length === 0) setLoading(true);
 
     try {
-      const [cats, prods, sups, ords, inv] = await Promise.all([
+      const [cats, prods, sups, inv] = await Promise.all([
         categoryService.getAll(),
         productService.getAll(),
         supplierService.getAll(),
-        orderService.getAll(),
         inventoryService.getAll(),
       ]);
 
       setCategories(cats);
       setProducts(prods);
       setSuppliers(sups);
-      setOrders(ords);
+
       setInventory(inv);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -98,7 +96,7 @@ function AppContent() {
   useRealtimeSubscription('products', handleRealtimeUpdate);
   useRealtimeSubscription('categories', handleRealtimeUpdate);
   useRealtimeSubscription('suppliers', handleRealtimeUpdate);
-  useRealtimeSubscription('orders', handleRealtimeUpdate);
+
   useRealtimeSubscription('inventory_items', handleRealtimeUpdate);
 
 
@@ -166,23 +164,7 @@ function AppContent() {
     await fetchAllData();
   };
 
-  // Order CRUD
-  const handleCreateOrder = async (order: Omit<Order, 'orderID'>) => {
-    await orderService.create(order);
-    await fetchAllData();
-    setCurrentView('orders');
-  };
 
-  const handleUpdateOrder = async (id: number, order: Omit<Order, 'orderID'>) => {
-    await orderService.update(id, order);
-    await fetchAllData();
-    setCurrentView('orders');
-  };
-
-  const handleDeleteOrder = async (id: number) => {
-    await orderService.delete(id);
-    await fetchAllData();
-  };
 
   // Inventory CRUD
   const handleCreateInventory = async (item: Omit<InventoryItem, 'inventoryID'>) => {
@@ -249,7 +231,7 @@ function AppContent() {
             products={products}
             categories={categories}
             suppliers={suppliers}
-            orders={orders}
+
             inventory={inventory}
             onNavigate={handleNavigation}
           />
@@ -339,32 +321,7 @@ function AppContent() {
           />
         ) : null;
 
-      // Orders
-      case 'orders':
-        return (
-          <OrderList
-            orders={orders}
-            onAdd={() => setCurrentView('order-create')}
-            onEdit={(id) => handleEdit('order-edit', id)}
-            onDelete={handleDeleteOrder}
-          />
-        );
-      case 'order-create':
-        return (
-          <OrderForm
-            onSubmit={handleCreateOrder}
-            onCancel={() => setCurrentView('orders')}
-          />
-        );
-      case 'order-edit':
-        const editOrder = orders.find(o => o.orderID === editingId);
-        return editOrder ? (
-          <OrderForm
-            order={editOrder}
-            onSubmit={(data) => handleUpdateOrder(editOrder.orderID, data)}
-            onCancel={() => setCurrentView('orders')}
-          />
-        ) : null;
+
 
       // Inventory
       case 'inventory':
@@ -408,7 +365,7 @@ function AppContent() {
         );
 
       default:
-        return <Dashboard products={products} categories={categories} suppliers={suppliers} orders={orders} inventory={inventory} onNavigate={handleNavigation} />;
+        return <Dashboard products={products} categories={categories} suppliers={suppliers} inventory={inventory} onNavigate={handleNavigation} />;
     }
   };
 

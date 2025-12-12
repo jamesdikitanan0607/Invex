@@ -3,7 +3,7 @@ export type View =
     | 'products' | 'product-create' | 'product-edit'
     | 'categories' | 'category-create' | 'category-edit'
     | 'suppliers' | 'supplier-create' | 'supplier-edit'
-    | 'orders' | 'order-create' | 'order-edit'
+
     | 'inventory' | 'inventory-create' | 'inventory-edit'
     | 'stock';
 
@@ -28,12 +28,7 @@ export interface Supplier {
     contactInfo: string;
 }
 
-export interface Order {
-    orderID: number;
-    orderDate: string;
-    customerID: number;
-    employeeID: number;
-}
+
 
 export interface InventoryItem {
     inventoryID: number;

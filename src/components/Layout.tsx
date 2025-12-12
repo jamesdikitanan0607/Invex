@@ -1,4 +1,4 @@
-import { Menu, X, LayoutDashboard, Package, FolderTree, Truck, ShoppingCart, Archive, BarChart3, LogOut } from 'lucide-react';
+import { Menu, X, LayoutDashboard, Package, FolderTree, Truck, Archive, BarChart3, LogOut } from 'lucide-react';
 
 import { useState } from 'react';
 import { View } from '../types';
@@ -19,7 +19,7 @@ export function Layout({ children, currentView, onNavigate }: LayoutProps) {
     { name: 'Products', icon: Package, view: 'products' as View },
     { name: 'Categories', icon: FolderTree, view: 'categories' as View },
     { name: 'Suppliers', icon: Truck, view: 'suppliers' as View },
-    { name: 'Orders', icon: ShoppingCart, view: 'orders' as View },
+
     { name: 'Inventory', icon: Archive, view: 'inventory' as View },
     { name: 'Stock', icon: BarChart3, view: 'stock' as View },
   ];

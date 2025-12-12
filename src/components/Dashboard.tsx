@@ -1,16 +1,16 @@
-import { Package, FolderTree, Truck, ShoppingCart, AlertTriangle, Plus } from 'lucide-react';
-import { Product, Category, Supplier, Order, InventoryItem, View } from '../types';
+import { Package, FolderTree, Truck, AlertTriangle, Plus } from 'lucide-react';
+import { Product, Category, Supplier, InventoryItem, View } from '../types';
 
 interface DashboardProps {
   products: Product[];
   categories: Category[];
   suppliers: Supplier[];
-  orders: Order[];
+
   inventory: InventoryItem[];
   onNavigate: (view: View) => void;
 }
 
-export function Dashboard({ products, categories, suppliers, orders, inventory, onNavigate }: DashboardProps) {
+export function Dashboard({ products, categories, suppliers, inventory, onNavigate }: DashboardProps) {
   const lowStockItems = inventory.filter(item => item.quantity < 10);
 
   const stats = [
@@ -38,21 +38,14 @@ export function Dashboard({ products, categories, suppliers, orders, inventory, 
       bgColor: 'bg-green-50',
       textColor: 'text-green-600',
     },
-    {
-      name: 'Total Orders',
-      value: orders.length,
-      icon: ShoppingCart,
-      color: 'bg-orange-500',
-      bgColor: 'bg-orange-50',
-      textColor: 'text-orange-600',
-    },
+
   ];
 
   const quickActions = [
     { name: 'Add Product', view: 'product-create' as View, icon: Package },
     { name: 'Add Category', view: 'category-create' as View, icon: FolderTree },
     { name: 'Add Supplier', view: 'supplier-create' as View, icon: Truck },
-    { name: 'Add Order', view: 'order-create' as View, icon: ShoppingCart },
+
   ];
 
   return (
@@ -144,42 +137,7 @@ export function Dashboard({ products, categories, suppliers, orders, inventory, 
         </div>
       </div>
 
-      {/* Recent Orders */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="text-gray-900">Recent Orders</h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-gray-600">Order ID</th>
-                <th className="px-6 py-3 text-left text-gray-600">Order Date</th>
-                <th className="px-6 py-3 text-left text-gray-600">Customer ID</th>
-                <th className="px-6 py-3 text-left text-gray-600">Employee ID</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {orders.slice(-5).reverse().map((order) => (
-                <tr key={order.orderID} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 text-gray-900">#{order.orderID}</td>
-                  <td className="px-6 py-4 text-gray-600">{order.orderDate}</td>
-                  <td className="px-6 py-4 text-gray-600">{order.customerID}</td>
-                  <td className="px-6 py-4 text-gray-600">{order.employeeID}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="p-4 border-t border-gray-200">
-          <button
-            onClick={() => onNavigate('orders')}
-            className="text-blue-600 hover:text-blue-700"
-          >
-            View All Orders →
-          </button>
-        </div>
-      </div>
+
     </div>
   );
 }
